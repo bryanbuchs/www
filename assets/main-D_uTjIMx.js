@@ -1,4 +1,4 @@
-//#region \0vite/modulepreload-polyfill.js
+// \0vite/modulepreload-polyfill.js
 (function polyfill() {
 	const relList = document.createElement("link").relList;
 	if (relList && relList.supports && relList.supports("modulepreload")) return;
@@ -28,8 +28,7 @@
 		fetch(link.href, fetchOpts);
 	}
 })();
-//#endregion
-//#region node_modules/photoswipe/dist/photoswipe.esm.js
+// node_modules/photoswipe/dist/photoswipe.esm.js
 /*!
 * PhotoSwipe 5.4.4 - https://photoswipe.com
 * (c) 2024 Dmytro Semenov
@@ -277,15 +276,17 @@ var DOMEvents = class {
 		const methodName = unbind ? "removeEventListener" : "addEventListener";
 		type.split(" ").forEach((eType) => {
 			if (eType) {
-				if (!skipPool) if (unbind) this._pool = this._pool.filter((poolItem) => {
-					return poolItem.type !== eType || poolItem.listener !== listener || poolItem.target !== target;
-				});
-				else this._pool.push({
-					target,
-					type: eType,
-					listener,
-					passive
-				});
+				if (!skipPool) {
+					if (unbind) this._pool = this._pool.filter((poolItem) => {
+						return poolItem.type !== eType || poolItem.listener !== listener || poolItem.target !== target;
+					});
+					else this._pool.push({
+						target,
+						type: eType,
+						listener,
+						passive
+					});
+				}
 				const eventOptions = supportsPassive ? { passive: passive || false } : false;
 				target[methodName](eType, listener, eventOptions);
 			}
@@ -1045,15 +1046,17 @@ var DragHandler = class {
 			const mainScrollShiftDiff = mainScroll.x - currSlideMainScrollX;
 			const isLeftToRight = delta > 0;
 			const isRightToLeft = !isLeftToRight;
-			if (newPan > bounds.min[axis] && isLeftToRight) if (bounds.min[axis] <= this.startPan[axis]) {
-				mainScroll.moveTo(newMainScrollX, true);
-				return true;
-			} else this._setPanWithFriction(axis, newPan);
-			else if (newPan < bounds.max[axis] && isRightToLeft) if (this.startPan[axis] <= bounds.max[axis]) {
-				mainScroll.moveTo(newMainScrollX, true);
-				return true;
-			} else this._setPanWithFriction(axis, newPan);
-			else if (mainScrollShiftDiff !== 0) {
+			if (newPan > bounds.min[axis] && isLeftToRight) {
+				if (bounds.min[axis] <= this.startPan[axis]) {
+					mainScroll.moveTo(newMainScrollX, true);
+					return true;
+				} else this._setPanWithFriction(axis, newPan);
+			} else if (newPan < bounds.max[axis] && isRightToLeft) {
+				if (this.startPan[axis] <= bounds.max[axis]) {
+					mainScroll.moveTo(newMainScrollX, true);
+					return true;
+				} else this._setPanWithFriction(axis, newPan);
+			} else if (mainScrollShiftDiff !== 0) {
 				if (mainScrollShiftDiff > 0) {
 					mainScroll.moveTo(Math.max(newMainScrollX, currSlideMainScrollX), true);
 					return true;
@@ -1174,11 +1177,12 @@ var ZoomHandler = class {
 		getZoomPointsCenter(this._zoomPoint, p1, p2);
 		let currZoomLevel = 1 / getDistanceBetween(startP1, startP2) * getDistanceBetween(p1, p2) * this._startZoomLevel;
 		if (currZoomLevel > currSlide.zoomLevels.initial + currSlide.zoomLevels.initial / 15) this._wasOverFitZoomLevel = true;
-		if (currZoomLevel < minZoomLevel) if (pswp.options.pinchToClose && !this._wasOverFitZoomLevel && this._startZoomLevel <= currSlide.zoomLevels.initial) {
-			const bgOpacity = 1 - (minZoomLevel - currZoomLevel) / (minZoomLevel / 1.2);
-			if (!pswp.dispatch("pinchClose", { bgOpacity }).defaultPrevented) pswp.applyBgOpacity(bgOpacity);
-		} else currZoomLevel = minZoomLevel - (minZoomLevel - currZoomLevel) * LOWER_ZOOM_FRICTION;
-		else if (currZoomLevel > maxZoomLevel) currZoomLevel = maxZoomLevel + (currZoomLevel - maxZoomLevel) * UPPER_ZOOM_FRICTION;
+		if (currZoomLevel < minZoomLevel) {
+			if (pswp.options.pinchToClose && !this._wasOverFitZoomLevel && this._startZoomLevel <= currSlide.zoomLevels.initial) {
+				const bgOpacity = 1 - (minZoomLevel - currZoomLevel) / (minZoomLevel / 1.2);
+				if (!pswp.dispatch("pinchClose", { bgOpacity }).defaultPrevented) pswp.applyBgOpacity(bgOpacity);
+			} else currZoomLevel = minZoomLevel - (minZoomLevel - currZoomLevel) * LOWER_ZOOM_FRICTION;
+		} else if (currZoomLevel > maxZoomLevel) currZoomLevel = maxZoomLevel + (currZoomLevel - maxZoomLevel) * UPPER_ZOOM_FRICTION;
 		currSlide.pan.x = this._calculatePanForZoomLevel("x", currZoomLevel);
 		currSlide.pan.y = this._calculatePanForZoomLevel("y", currZoomLevel);
 		currSlide.setZoomLevel(currZoomLevel);
@@ -1372,9 +1376,7 @@ var TapHandler = class {
 				if (currSlide !== null && currSlide !== void 0 && currSlide.isZoomable() && currSlide.zoomLevels.secondary !== currSlide.zoomLevels.initial) currSlide.toggleZoom(point);
 				else if (pswp.options.clickToCloseNonZoomable) pswp.close();
 				break;
-			case "toggle-controls":
-				(_this$gestures$pswp$e = this.gestures.pswp.element) === null || _this$gestures$pswp$e === void 0 || _this$gestures$pswp$e.classList.toggle("pswp--ui-visible");
-				break;
+			case "toggle-controls": (_this$gestures$pswp$e = this.gestures.pswp.element) === null || _this$gestures$pswp$e === void 0 || _this$gestures$pswp$e.classList.toggle("pswp--ui-visible");
 		}
 	}
 };
@@ -2146,9 +2148,7 @@ var Keyboard = class {
 				isForward = true;
 				axis = "y";
 				break;
-			case getKeyboardEventKey("Tab", isKeySupported):
-				this._focusRoot();
-				break;
+			case getKeyboardEventKey("Tab", isKeySupported): this._focusRoot();
 		}
 		if (axis) {
 			e.preventDefault();
@@ -2603,12 +2603,14 @@ function initArrowButton(element, pswp, isNextButton) {
 	element.classList.add("pswp__button--arrow");
 	element.setAttribute("aria-controls", "pswp__items");
 	pswp.on("change", () => {
-		if (!pswp.options.loop) if (isNextButton)
+		if (!pswp.options.loop) {
+			if (isNextButton)
  /** @type {HTMLButtonElement} */
-		element.disabled = !(pswp.currIndex < pswp.getNumItems() - 1);
-		else
+			element.disabled = !(pswp.currIndex < pswp.getNumItems() - 1);
+			else
  /** @type {HTMLButtonElement} */
-		element.disabled = !(pswp.currIndex > 0);
+			element.disabled = !(pswp.currIndex > 0);
+		}
 	});
 }
 /** @type {UIElementData} */
@@ -2900,11 +2902,13 @@ function getThumbBounds(index, itemData, instance) {
 		const thumbSelector = instance.options.thumbSelector || "img";
 		thumbnail = element.matches(thumbSelector) ? element : 
 		/** @type {HTMLElement | null} */
-element.querySelector(thumbSelector);
+		element.querySelector(thumbSelector);
 	}
 	thumbnail = instance.applyFilters("thumbEl", thumbnail, itemData, index);
-	if (thumbnail) if (!itemData.thumbCropped) thumbBounds = getBoundsByElement(thumbnail);
-	else thumbBounds = getCroppedBoundsByElement(thumbnail, itemData.width || itemData.w || 0, itemData.height || itemData.h || 0);
+	if (thumbnail) {
+		if (!itemData.thumbCropped) thumbBounds = getBoundsByElement(thumbnail);
+		else thumbBounds = getCroppedBoundsByElement(thumbnail, itemData.width || itemData.w || 0, itemData.height || itemData.h || 0);
+	}
 	return instance.applyFilters("thumbBounds", thumbBounds, itemData, index);
 }
 /** @typedef {import('../lightbox/lightbox.js').default} PhotoSwipeLightbox */
@@ -3300,12 +3304,14 @@ var Content$1 = class {
 	* @param {boolean} [reload]
 	*/
 	load(isLazy, reload) {
-		if (this.slide && this.usePlaceholder()) if (!this.placeholder) {
-			const placeholderSrc = this.instance.applyFilters("placeholderSrc", this.data.msrc && this.slide.isFirstSlide ? this.data.msrc : false, this);
-			this.placeholder = new Placeholder$1(placeholderSrc, this.slide.container);
-		} else {
-			const placeholderEl = this.placeholder.element;
-			if (placeholderEl && !placeholderEl.parentElement) this.slide.container.prepend(placeholderEl);
+		if (this.slide && this.usePlaceholder()) {
+			if (!this.placeholder) {
+				const placeholderSrc = this.instance.applyFilters("placeholderSrc", this.data.msrc && this.slide.isFirstSlide ? this.data.msrc : false, this);
+				this.placeholder = new Placeholder$1(placeholderSrc, this.slide.container);
+			} else {
+				const placeholderEl = this.placeholder.element;
+				if (placeholderEl && !placeholderEl.parentElement) this.slide.container.prepend(placeholderEl);
+			}
 		}
 		if (this.element && !reload) return;
 		if (this.instance.dispatch("contentLoad", {
@@ -3524,15 +3530,16 @@ var Content$1 = class {
 		}
 		if (this.instance.dispatch("contentAppend", { content: this }).defaultPrevented) return;
 		const supportsDecode = "decode" in this.element;
-		if (this.isImageContent()) if (supportsDecode && this.slide && (!this.slide.isActive || isSafari$1())) {
-			this.isDecoding = true;
-			/** @type {HTMLImageElement} */
-			this.element.decode().catch(() => {}).finally(() => {
-				this.isDecoding = false;
-				this.appendImage();
-			});
-		} else this.appendImage();
-		else if (this.slide && !this.element.parentNode) this.slide.container.appendChild(this.element);
+		if (this.isImageContent()) {
+			if (supportsDecode && this.slide && (!this.slide.isActive || isSafari$1())) {
+				this.isDecoding = true;
+				/** @type {HTMLImageElement} */
+				this.element.decode().catch(() => {}).finally(() => {
+					this.isDecoding = false;
+					this.appendImage();
+				});
+			} else this.appendImage();
+		} else if (this.slide && !this.element.parentNode) this.slide.container.appendChild(this.element);
 	}
 	/**
 	* Activate the slide,
@@ -3643,8 +3650,8 @@ var ContentLoader = class {
 		if (pswp.dispatch("lazyLoad").defaultPrevented) return;
 		const { preload } = pswp.options;
 		const isForward = diff === void 0 ? true : diff >= 0;
-		let i;
-		for (i = 0; i <= preload[1]; i++) this.loadSlideByIndex(pswp.currIndex + (isForward ? i : -i));
+		let i = 0;
+		for (; i <= preload[1]; i++) this.loadSlideByIndex(pswp.currIndex + (isForward ? i : -i));
 		for (i = 1; i <= preload[0]; i++) this.loadSlideByIndex(pswp.currIndex + (isForward ? -i : i));
 	}
 	/**
@@ -4733,8 +4740,7 @@ var PhotoSwipe = class extends PhotoSwipeBase$1 {
 		};
 	}
 };
-//#endregion
-//#region node_modules/photoswipe/dist/photoswipe-lightbox.esm.js
+// node_modules/photoswipe/dist/photoswipe-lightbox.esm.js
 /*!
 * PhotoSwipe Lightbox 5.4.4 - https://photoswipe.com
 * (c) 2024 Dmytro Semenov
@@ -5224,12 +5230,14 @@ var Content = class {
 	* @param {boolean} [reload]
 	*/
 	load(isLazy, reload) {
-		if (this.slide && this.usePlaceholder()) if (!this.placeholder) {
-			const placeholderSrc = this.instance.applyFilters("placeholderSrc", this.data.msrc && this.slide.isFirstSlide ? this.data.msrc : false, this);
-			this.placeholder = new Placeholder(placeholderSrc, this.slide.container);
-		} else {
-			const placeholderEl = this.placeholder.element;
-			if (placeholderEl && !placeholderEl.parentElement) this.slide.container.prepend(placeholderEl);
+		if (this.slide && this.usePlaceholder()) {
+			if (!this.placeholder) {
+				const placeholderSrc = this.instance.applyFilters("placeholderSrc", this.data.msrc && this.slide.isFirstSlide ? this.data.msrc : false, this);
+				this.placeholder = new Placeholder(placeholderSrc, this.slide.container);
+			} else {
+				const placeholderEl = this.placeholder.element;
+				if (placeholderEl && !placeholderEl.parentElement) this.slide.container.prepend(placeholderEl);
+			}
 		}
 		if (this.element && !reload) return;
 		if (this.instance.dispatch("contentLoad", {
@@ -5448,15 +5456,16 @@ var Content = class {
 		}
 		if (this.instance.dispatch("contentAppend", { content: this }).defaultPrevented) return;
 		const supportsDecode = "decode" in this.element;
-		if (this.isImageContent()) if (supportsDecode && this.slide && (!this.slide.isActive || isSafari())) {
-			this.isDecoding = true;
-			/** @type {HTMLImageElement} */
-			this.element.decode().catch(() => {}).finally(() => {
-				this.isDecoding = false;
-				this.appendImage();
-			});
-		} else this.appendImage();
-		else if (this.slide && !this.element.parentNode) this.slide.container.appendChild(this.element);
+		if (this.isImageContent()) {
+			if (supportsDecode && this.slide && (!this.slide.isActive || isSafari())) {
+				this.isDecoding = true;
+				/** @type {HTMLImageElement} */
+				this.element.decode().catch(() => {}).finally(() => {
+					this.isDecoding = false;
+					this.appendImage();
+				});
+			} else this.appendImage();
+		} else if (this.slide && !this.element.parentNode) this.slide.container.appendChild(this.element);
 	}
 	/**
 	* Activate the slide,
@@ -5920,7 +5929,9 @@ var PhotoSwipeLightbox = class extends PhotoSwipeBase {
 		let clickedIndex = this.getClickedIndex(e);
 		clickedIndex = this.applyFilters("clickedIndex", clickedIndex, e, this);
 		/** @type {DataSource} */
-		const dataSource = { gallery: e.currentTarget };
+		const dataSource = { gallery: 
+		/** @type {HTMLElement} */
+		e.currentTarget };
 		if (clickedIndex >= 0) {
 			e.preventDefault();
 			this.loadAndOpen(clickedIndex, dataSource, initialPoint);
@@ -6055,8 +6066,7 @@ var PhotoSwipeLightbox = class extends PhotoSwipeBase {
 		});
 	}
 };
-//#endregion
-//#region node_modules/@vovayatsyuk/photoswipe-object-position/photoswipe-object-position.js
+// node_modules/@vovayatsyuk/photoswipe-object-position/photoswipe-object-position.js
 function getCroppedBoundsOffset(position, imageSize, thumbSize, zoomLevel) {
 	const float = parseFloat(position);
 	return position.indexOf("%") > 0 ? (thumbSize - imageSize * zoomLevel) * float / 100 : float;
@@ -6111,8 +6121,7 @@ var ObjectPosition = class {
 		});
 	}
 };
-//#endregion
-//#region .11ty-vite/src/screenshots.js
+// .11ty-vite/src/screenshots.js
 var lightbox = new PhotoSwipeLightbox({
 	gallery: "a[data-pswp-width]",
 	showAnimationDuration: 400,
@@ -6132,4 +6141,3 @@ var lightbox = new PhotoSwipeLightbox({
 });
 new ObjectPosition(lightbox);
 lightbox.init();
-//#endregion
