@@ -23,7 +23,7 @@
   "dependencies": {
     "@fontsource-variable/alegreya": "^5.3.0",
     "@fontsource/alegreya-sc": "^5.3.0",
-    "@fontsource/covered-by-your-grace": "^5.3.0",
+    "@fontsource/covered-by-your-grace": "^5.3.1",
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@vovayatsyuk/photoswipe-object-position": "^1.0.0",
     "open-props": "^1.7.23",
