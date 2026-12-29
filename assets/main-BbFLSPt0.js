@@ -25,7 +25,7 @@
 		if (link.ep) return;
 		link.ep = true;
 		const fetchOpts = getFetchOpts(link);
-		fetch(link.href, fetchOpts);
+		fetch(link.href, fetchOpts).catch(() => {});
 	}
 })();
 // node_modules/photoswipe/dist/photoswipe.esm.js
@@ -383,24 +383,24 @@ var PanBounds = class {
 	constructor(slide) {
 		this.slide = slide;
 		this.currZoomLevel = 1;
-		this.center = (
+		this.center = 
 		/** @type {Point} */
 		{
 			x: 0,
 			y: 0
-		});
-		this.max = (
+		};
+		this.max = 
 		/** @type {Point} */
 		{
 			x: 0,
 			y: 0
-		});
-		this.min = (
+		};
+		this.min = 
 		/** @type {Point} */
 		{
 			x: 0,
 			y: 0
-		});
+		};
 	}
 	/**
 	* _getItemBounds
@@ -522,7 +522,9 @@ var ZoomLevel$1 = class {
 	* @returns { number | undefined }
 	*/
 	_parseZoomLevelOption(optionPrefix) {
-		const optionName = optionPrefix + "ZoomLevel";
+		const optionName = 
+		/** @type {'initialZoomLevel' | 'secondaryZoomLevel' | 'maxZoomLevel'} */
+		optionPrefix + "ZoomLevel";
 		const optionValue = this.options[optionName];
 		if (!optionValue) return;
 		if (typeof optionValue === "function") return optionValue(this);
@@ -1307,7 +1309,9 @@ var ZoomHandler = class {
 * @returns {boolean}
 */
 function didTapOnMainContent(event) {
-	return !!event.target.closest(".pswp__container");
+	return !!
+	/** @type {HTMLElement} */
+	event.target.closest(".pswp__container");
 }
 /**
 * Tap, double-tap handler.
@@ -1324,7 +1328,9 @@ var TapHandler = class {
 	* @param {PointerEvent} originalEvent
 	*/
 	click(point, originalEvent) {
-		const targetClassList = originalEvent.target.classList;
+		const targetClassList = 
+		/** @type {HTMLElement} */
+		originalEvent.target.classList;
 		const isImageClick = targetClassList.contains("pswp__img");
 		const isBackgroundClick = targetClassList.contains("pswp__item") || targetClassList.contains("pswp__zoom-wrap");
 		if (isImageClick) this._doClickOrTapAction("imageClick", point, originalEvent);
@@ -1354,7 +1360,9 @@ var TapHandler = class {
 		var _this$gestures$pswp$e;
 		const { pswp } = this.gestures;
 		const { currSlide } = pswp;
-		const actionFullName = actionName + "Action";
+		const actionFullName = 
+		/** @type {AddPostfix<Actions, 'Action'>} */
+		actionName + "Action";
 		const optionValue = pswp.options[actionFullName];
 		if (pswp.dispatch(actionFullName, {
 			point,
@@ -1732,7 +1740,9 @@ var Gestures = class {
 	*/
 	_updatePoints(e, pointerType) {
 		if (this._pointerEventEnabled) {
-			const pointerEvent = e;
+			const pointerEvent = 
+			/** @type {PointerEvent} */
+			e;
 			const pointerIndex = this._ongoingPointers.findIndex((ongoingPointer) => {
 				return ongoingPointer.id === pointerEvent.pointerId;
 			});
@@ -1746,7 +1756,9 @@ var Gestures = class {
 			if (this._numActivePoints > 0) equalizePoints(this.p1, this._ongoingPointers[0]);
 			if (this._numActivePoints > 1) equalizePoints(this.p2, this._ongoingPointers[1]);
 		} else {
-			const touchEvent = e;
+			const touchEvent = 
+			/** @type {TouchEvent} */
+			e;
 			this._numActivePoints = 0;
 			if (touchEvent.type.indexOf("touch") > -1) {
 				if (touchEvent.touches && touchEvent.touches.length > 0) {
@@ -2101,7 +2113,9 @@ var Keyboard = class {
 				this._onKeyDown.bind(this)
 			);
 		});
-		const lastActiveElement = document.activeElement;
+		const lastActiveElement = 
+		/** @type {HTMLElement} */
+		document.activeElement;
 		pswp.on("destroy", () => {
 			if (pswp.options.returnFocus && lastActiveElement && this._wasFocused) lastActiveElement.focus();
 		});
@@ -2558,7 +2572,9 @@ var UIElement = class {
 			className += data.className || `pswp__button--${data.name}`;
 		} else className += data.className || `pswp__${data.name}`;
 		let tagName = data.isButton ? data.tagName || "button" : data.tagName || "div";
-		tagName = tagName.toLowerCase();
+		tagName = 
+		/** @type {keyof HTMLElementTagNameMap} */
+		tagName.toLowerCase();
 		/** @type {HTMLElement} */
 		const element = createElement$1(className, tagName);
 		if (data.isButton) {
@@ -3213,7 +3229,9 @@ var Eventable$1 = class {
 	dispatch(name, details) {
 		var _this$_listeners$name2;
 		if (this.pswp) return this.pswp.dispatch(name, details);
-		const event = new PhotoSwipeEvent$1(name, details);
+		const event = 
+		/** @type {AugmentedEvent<T>} */
+		new PhotoSwipeEvent$1(name, details);
 		(_this$_listeners$name2 = this._listeners[name]) === null || _this$_listeners$name2 === void 0 || _this$_listeners$name2.forEach((listener) => {
 			listener.call(this, event);
 		});
@@ -3229,7 +3247,9 @@ var Placeholder$1 = class {
 		/** @type {HTMLImageElement | HTMLDivElement | null} */
 		this.element = createElement$1("pswp__img pswp__img--placeholder", imageSrc ? "img" : "div", container);
 		if (imageSrc) {
-			const imgEl = this.element;
+			const imgEl = 
+			/** @type {HTMLImageElement} */
+			this.element;
 			imgEl.decoding = "async";
 			imgEl.alt = "";
 			imgEl.src = imageSrc;
@@ -3338,7 +3358,9 @@ var Content$1 = class {
 			content: this,
 			isLazy
 		}).defaultPrevented) return;
-		const imageElement = this.element;
+		const imageElement = 
+		/** @type HTMLImageElement */
+		this.element;
 		this.updateSrcsetSizes();
 		if (this.data.srcset) imageElement.srcset = this.data.srcset;
 		imageElement.src = (_this$data$src = this.data.src) !== null && _this$data$src !== void 0 ? _this$data$src : "";
@@ -3457,7 +3479,9 @@ var Content$1 = class {
 	*/
 	updateSrcsetSizes() {
 		if (!this.isImageContent() || !this.element || !this.data.srcset) return;
-		const image = this.element;
+		const image = 
+		/** @type HTMLImageElement */
+		this.element;
 		const sizesWidth = this.instance.applyFilters("srcsetSizesWidth", this.displayedImageWidth, this);
 		if (!image.dataset.largestUsedSize || sizesWidth > parseInt(image.dataset.largestUsedSize, 10)) {
 			image.sizes = sizesWidth + "px";
@@ -3509,7 +3533,9 @@ var Content$1 = class {
 			var _this$instance$option, _this$instance$option2;
 			let errorMsgEl = createElement$1("pswp__error-msg", "div");
 			errorMsgEl.innerText = (_this$instance$option = (_this$instance$option2 = this.instance.options) === null || _this$instance$option2 === void 0 ? void 0 : _this$instance$option2.errorMsg) !== null && _this$instance$option !== void 0 ? _this$instance$option : "";
-			errorMsgEl = this.instance.applyFilters("contentErrorElement", errorMsgEl, this);
+			errorMsgEl = 
+			/** @type {HTMLDivElement} */
+			this.instance.applyFilters("contentErrorElement", errorMsgEl, this);
 			this.element = createElement$1("pswp__content pswp__error-msg-container", "div");
 			this.element.appendChild(errorMsgEl);
 			this.slide.container.innerText = "";
@@ -3796,7 +3822,9 @@ var PhotoSwipeBase$1 = class extends Eventable$1 {
 	_domElementToItemData(element) {
 		/** @type {SlideData} */
 		const itemData = { element };
-		const linkEl = element.tagName === "A" ? element : element.querySelector("a");
+		const linkEl = 
+		/** @type {HTMLAnchorElement} */
+		element.tagName === "A" ? element : element.querySelector("a");
 		if (linkEl) {
 			itemData.src = linkEl.dataset.pswpSrc || linkEl.href;
 			if (linkEl.dataset.pswpSrcset) itemData.srcset = linkEl.dataset.pswpSrcset;
@@ -5139,7 +5167,9 @@ var Eventable = class {
 	dispatch(name, details) {
 		var _this$_listeners$name2;
 		if (this.pswp) return this.pswp.dispatch(name, details);
-		const event = new PhotoSwipeEvent(name, details);
+		const event = 
+		/** @type {AugmentedEvent<T>} */
+		new PhotoSwipeEvent(name, details);
 		(_this$_listeners$name2 = this._listeners[name]) === null || _this$_listeners$name2 === void 0 || _this$_listeners$name2.forEach((listener) => {
 			listener.call(this, event);
 		});
@@ -5155,7 +5185,9 @@ var Placeholder = class {
 		/** @type {HTMLImageElement | HTMLDivElement | null} */
 		this.element = createElement("pswp__img pswp__img--placeholder", imageSrc ? "img" : "div", container);
 		if (imageSrc) {
-			const imgEl = this.element;
+			const imgEl = 
+			/** @type {HTMLImageElement} */
+			this.element;
 			imgEl.decoding = "async";
 			imgEl.alt = "";
 			imgEl.src = imageSrc;
@@ -5264,7 +5296,9 @@ var Content = class {
 			content: this,
 			isLazy
 		}).defaultPrevented) return;
-		const imageElement = this.element;
+		const imageElement = 
+		/** @type HTMLImageElement */
+		this.element;
 		this.updateSrcsetSizes();
 		if (this.data.srcset) imageElement.srcset = this.data.srcset;
 		imageElement.src = (_this$data$src = this.data.src) !== null && _this$data$src !== void 0 ? _this$data$src : "";
@@ -5383,7 +5417,9 @@ var Content = class {
 	*/
 	updateSrcsetSizes() {
 		if (!this.isImageContent() || !this.element || !this.data.srcset) return;
-		const image = this.element;
+		const image = 
+		/** @type HTMLImageElement */
+		this.element;
 		const sizesWidth = this.instance.applyFilters("srcsetSizesWidth", this.displayedImageWidth, this);
 		if (!image.dataset.largestUsedSize || sizesWidth > parseInt(image.dataset.largestUsedSize, 10)) {
 			image.sizes = sizesWidth + "px";
@@ -5435,7 +5471,9 @@ var Content = class {
 			var _this$instance$option, _this$instance$option2;
 			let errorMsgEl = createElement("pswp__error-msg", "div");
 			errorMsgEl.innerText = (_this$instance$option = (_this$instance$option2 = this.instance.options) === null || _this$instance$option2 === void 0 ? void 0 : _this$instance$option2.errorMsg) !== null && _this$instance$option !== void 0 ? _this$instance$option : "";
-			errorMsgEl = this.instance.applyFilters("contentErrorElement", errorMsgEl, this);
+			errorMsgEl = 
+			/** @type {HTMLDivElement} */
+			this.instance.applyFilters("contentErrorElement", errorMsgEl, this);
 			this.element = createElement("pswp__content pswp__error-msg-container", "div");
 			this.element.appendChild(errorMsgEl);
 			this.slide.container.innerText = "";
@@ -5654,7 +5692,9 @@ var ZoomLevel = class {
 	* @returns { number | undefined }
 	*/
 	_parseZoomLevelOption(optionPrefix) {
-		const optionName = optionPrefix + "ZoomLevel";
+		const optionName = 
+		/** @type {'initialZoomLevel' | 'secondaryZoomLevel' | 'maxZoomLevel'} */
+		optionPrefix + "ZoomLevel";
 		const optionValue = this.options[optionName];
 		if (!optionValue) return;
 		if (typeof optionValue === "function") return optionValue(this);
@@ -5829,7 +5869,9 @@ var PhotoSwipeBase = class extends Eventable {
 	_domElementToItemData(element) {
 		/** @type {SlideData} */
 		const itemData = { element };
-		const linkEl = element.tagName === "A" ? element : element.querySelector("a");
+		const linkEl = 
+		/** @type {HTMLAnchorElement} */
+		element.tagName === "A" ? element : element.querySelector("a");
 		if (linkEl) {
 			itemData.src = linkEl.dataset.pswpSrc || linkEl.href;
 			if (linkEl.dataset.pswpSrcset) itemData.srcset = linkEl.dataset.pswpSrcset;
@@ -5945,7 +5987,9 @@ var PhotoSwipeLightbox = class extends PhotoSwipeBase {
 	*/
 	getClickedIndex(e) {
 		if (this.options.getClickedIndexFn) return this.options.getClickedIndexFn.call(this, e);
-		const clickedTarget = e.target;
+		const clickedTarget = 
+		/** @type {HTMLElement} */
+		e.target;
 		const clickedChildIndex = getElementsFromOption(
 			this.options.children,
 			this.options.childSelector,
