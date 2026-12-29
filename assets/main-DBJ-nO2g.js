@@ -28,7 +28,7 @@
 		fetch(link.href, fetchOpts).catch(() => {});
 	}
 })();
-// node_modules/photoswipe/dist/photoswipe.esm.js
+// node_modules/.pnpm/photoswipe@5.4.4/node_modules/photoswipe/dist/photoswipe.esm.js
 /*!
 * PhotoSwipe 5.4.4 - https://photoswipe.com
 * (c) 2024 Dmytro Semenov
@@ -4768,7 +4768,7 @@ var PhotoSwipe = class extends PhotoSwipeBase$1 {
 		};
 	}
 };
-// node_modules/photoswipe/dist/photoswipe-lightbox.esm.js
+// node_modules/.pnpm/photoswipe@5.4.4/node_modules/photoswipe/dist/photoswipe-lightbox.esm.js
 /*!
 * PhotoSwipe Lightbox 5.4.4 - https://photoswipe.com
 * (c) 2024 Dmytro Semenov
@@ -6110,7 +6110,7 @@ var PhotoSwipeLightbox = class extends PhotoSwipeBase {
 		});
 	}
 };
-// node_modules/@vovayatsyuk/photoswipe-object-position/photoswipe-object-position.js
+// node_modules/.pnpm/@vovayatsyuk+photoswipe-object-position@1.0.0/node_modules/@vovayatsyuk/photoswipe-object-position/photoswipe-object-position.js
 function getCroppedBoundsOffset(position, imageSize, thumbSize, zoomLevel) {
 	const float = parseFloat(position);
 	return position.indexOf("%") > 0 ? (thumbSize - imageSize * zoomLevel) * float / 100 : float;
