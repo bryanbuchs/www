@@ -1,0 +1,2 @@
+allowBuilds:
+  "postcss-inline-svg@https://codeload.github.com/bryanbuchs/postcss-inline-svg/tar.gz/d607df68e89e8e7108a287ba94286c558c9860f7": true
