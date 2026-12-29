@@ -192,8 +192,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource/covered-by-your-grace':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fortawesome/fontawesome-free':
         specifier: ^7.3.1
         version: 7.3.1
@@ -684,8 +684,8 @@ packages:
   '@fontsource/alegreya-sc@5.3.0':
     resolution: {integrity: sha512-MksAO+rnvCMXBfrzcznuaoNtGgGwqORHhz5/UP0V4bHq0M9mL9EpOrW44ilAgI/yjzYtWoVlVjvvvEXPJI9PCw==}
 
-  '@fontsource/covered-by-your-grace@5.3.1':
-    resolution: {integrity: sha512-4Mp9Dzd6MQVZhyI02KBf58O6uoI4M1VjS+79lSGsxZJpGQXR62cYEYGuHmY2DwdT3bJx5ZqGYQmedOyXf9KTEw==}
+  '@fontsource/covered-by-your-grace@6.0.0':
+    resolution: {integrity: sha512-9VEfs9pZ+tubMw5PkVlP6pcekDkZHxn+vkFGUAXmZVLYB4Usxno6gjijUNBErFmosQTVAXGUQ5Bt87RbAcKuVQ==}
 
   '@fortawesome/fontawesome-free@7.3.1':
     resolution: {integrity: sha512-wmglKKPDIkgV3aWlZzWECCPoGIkYCulzBwxG9+w7rc5BGapZ6cPMpoPOT8k36J0Ni7PPX6c/rsoMWfS4d1MUMg==}
@@ -2395,7 +2395,7 @@ snapshots:
 
   '@fontsource/alegreya-sc@5.3.0': {}
 
-  '@fontsource/covered-by-your-grace@5.3.1': {}
+  '@fontsource/covered-by-your-grace@6.0.0': {}
 
   '@fortawesome/fontawesome-free@7.3.1': {}
 
