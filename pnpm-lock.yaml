@@ -189,8 +189,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource/alegreya-sc':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/covered-by-your-grace':
         specifier: ^5.3.1
         version: 5.3.1
@@ -681,8 +681,8 @@ packages:
   '@fontsource-variable/alegreya@5.3.0':
     resolution: {integrity: sha512-K+DFrm7tnqsG6di2w3eW/o4Ic6XNFLtZCKcPldeHEnE9f8uWy4llIp1CqQAu+ByI9MFfs1C7eLv4Rv84yEIerw==}
 
-  '@fontsource/alegreya-sc@5.3.0':
-    resolution: {integrity: sha512-MksAO+rnvCMXBfrzcznuaoNtGgGwqORHhz5/UP0V4bHq0M9mL9EpOrW44ilAgI/yjzYtWoVlVjvvvEXPJI9PCw==}
+  '@fontsource/alegreya-sc@6.0.0':
+    resolution: {integrity: sha512-UXmgyDx328f9xNskV6XZeTuCLnQHtxl/Cuigkl59ONtW4/wkcDkMMZvmMfhlCA8A7/cUrwX1tPOWb6jg9cxcpQ==}
 
   '@fontsource/covered-by-your-grace@5.3.1':
     resolution: {integrity: sha512-4Mp9Dzd6MQVZhyI02KBf58O6uoI4M1VjS+79lSGsxZJpGQXR62cYEYGuHmY2DwdT3bJx5ZqGYQmedOyXf9KTEw==}
@@ -2393,7 +2393,7 @@ snapshots:
 
   '@fontsource-variable/alegreya@5.3.0': {}
 
-  '@fontsource/alegreya-sc@5.3.0': {}
+  '@fontsource/alegreya-sc@6.0.0': {}
 
   '@fontsource/covered-by-your-grace@5.3.1': {}
 
